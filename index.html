@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SoloSignal</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Evidence-first project lab</p>
+        <h1>SoloSignal</h1>
+      </div>
+      <button id="reset-demo" type="button">Reset demo data</button>
+    </header>
+
+    <main class="layout">
+      <section class="workspace">
+        <div class="section-heading">
+          <div>
+            <h2>Opportunity Board</h2>
+            <p>Score ideas by demand evidence, feasibility, differentiation, and execution risk.</p>
+          </div>
+          <button id="add-opportunity" type="button">Add opportunity</button>
+        </div>
+        <div id="opportunity-list" class="opportunity-list" aria-live="polite"></div>
+      </section>
+
+      <aside class="inspector" aria-label="Opportunity inspector">
+        <div id="inspector-empty" class="empty-state">
+          <h2>Select an opportunity</h2>
+          <p>Pick a card to edit metrics, capture evidence, and export a GitHub-ready issue draft.</p>
+        </div>
+
+        <form id="editor" class="editor hidden">
+          <label>
+            Name
+            <input id="name" name="name" required maxlength="80" />
+          </label>
+          <label>
+            Target user
+            <input id="targetUser" name="targetUser" maxlength="100" />
+          </label>
+          <label>
+            Problem
+            <textarea id="problem" name="problem" rows="3"></textarea>
+          </label>
+          <label>
+            Proposed MVP
+            <textarea id="mvp" name="mvp" rows="3"></textarea>
+          </label>
+
+          <div class="metric-grid" id="metric-grid"></div>
+
+          <div class="evidence-box">
+            <div class="section-heading compact">
+              <h3>Evidence</h3>
+              <button id="add-evidence" type="button">Add evidence</button>
+            </div>
+            <div id="evidence-list"></div>
+          </div>
+
+          <label>
+            Decision note
+            <textarea id="decision" name="decision" rows="3"></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="save-opportunity" type="submit">Save</button>
+            <button id="export-issue" type="button">Export issue</button>
+            <button id="delete-opportunity" class="danger" type="button">Delete</button>
+          </div>
+        </form>
+      </aside>
+    </main>
+
+    <dialog id="export-dialog">
+      <div class="dialog-header">
+        <h2>GitHub Issue Draft</h2>
+        <button id="close-dialog" type="button" aria-label="Close">x</button>
+      </div>
+      <textarea id="issue-output" rows="18" readonly></textarea>
+      <button id="copy-issue" type="button">Copy to clipboard</button>
+    </dialog>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

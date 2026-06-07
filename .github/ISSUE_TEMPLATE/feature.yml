@@ -1,0 +1,27 @@
+name: Feature slice
+description: Track a vertical product slice.
+title: "[Slice]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What to build
+      description: Describe the end-to-end user behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List verifiable outcomes.
+      value: |
+        - [ ] 
+    validations:
+      required: true
+  - type: input
+    id: blocked_by
+    attributes:
+      label: Blocked by
+      description: Issue or decision that must happen first.
