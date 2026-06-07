@@ -8,80 +8,168 @@
   </head>
   <body>
     <header class="topbar">
-      <div>
-        <p class="eyebrow">证据优先的项目实验室</p>
-        <h1>SoloSignal</h1>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <div>
+          <strong>SoloSignal</strong>
+          <span>证据优先的立项工作台</span>
+        </div>
       </div>
-      <button id="reset-demo" type="button">重置演示数据</button>
+      <nav class="topnav" aria-label="产品导航">
+        <a href="#opportunity-list">机会</a>
+        <a href="#editor">决策</a>
+        <a href="#evidence-list">证据</a>
+      </nav>
+      <div class="top-actions">
+        <button id="reset-demo" class="button secondary" type="button">重置演示</button>
+        <button id="add-opportunity" class="button primary" type="button">新增机会</button>
+      </div>
     </header>
 
-    <main class="layout">
-      <section class="workspace">
-        <div class="section-heading">
-          <div>
-            <h2>机会看板</h2>
-            <p>根据需求证据、可行性、差异化和执行风险为项目想法评分。</p>
-          </div>
-          <button id="add-opportunity" type="button">新增机会</button>
+    <main class="page">
+      <section class="hero-panel" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Linear 风格模板重制</p>
+          <h1 id="hero-title">把项目想法压缩成可验证的开发决策</h1>
+          <p>
+            用证据、风险和执行成本给每个机会排队。不要再凭感觉开工，先让数据把“该做什么”说清楚。
+          </p>
         </div>
-        <div id="opportunity-list" class="opportunity-list" aria-live="polite"></div>
+        <div class="signal-strip" aria-label="当前工作台概览">
+          <div class="signal-card featured">
+            <span>当前评分</span>
+            <strong id="score-value">0</strong>
+            <small id="score-label">等待选择</small>
+          </div>
+          <div class="signal-card">
+            <span>机会数</span>
+            <strong id="opportunity-count">0</strong>
+            <small>本地保存</small>
+          </div>
+          <div class="signal-card">
+            <span>证据数</span>
+            <strong id="evidence-count">0</strong>
+            <small>已捕获</small>
+          </div>
+        </div>
       </section>
 
-      <aside class="inspector" aria-label="机会详情面板">
-        <div id="inspector-empty" class="empty-state">
-          <h2>请选择一个机会</h2>
-          <p>选择卡片后，可以编辑评分、记录证据，并导出可直接用于 GitHub 的议题草案。</p>
-        </div>
-
-        <form id="editor" class="editor hidden">
-          <label>
-            名称
-            <input id="name" name="name" required maxlength="80" />
-          </label>
-          <label>
-            目标用户
-            <input id="targetUser" name="targetUser" maxlength="100" />
-          </label>
-          <label>
-            问题
-            <textarea id="problem" name="problem" rows="3"></textarea>
-          </label>
-          <label>
-            MVP 方案
-            <textarea id="mvp" name="mvp" rows="3"></textarea>
-          </label>
-
-          <div class="metric-grid" id="metric-grid"></div>
-
-          <div class="evidence-box">
-            <div class="section-heading compact">
-              <h3>证据</h3>
-              <button id="add-evidence" type="button">添加证据</button>
+      <section class="workbench" aria-label="项目机会工作台">
+        <aside class="queue-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Opportunity queue</p>
+              <h2>机会队列</h2>
             </div>
-            <div id="evidence-list"></div>
+            <span class="status-pill">本地优先</span>
+          </div>
+          <div id="opportunity-list" class="opportunity-list" aria-live="polite"></div>
+        </aside>
+
+        <section class="editor-panel">
+          <div id="inspector-empty" class="empty-state">
+            <p class="eyebrow">No selection</p>
+            <h2>请选择一个项目机会</h2>
+            <p>选择左侧卡片后，可以编辑问题、MVP、评分指标和证据，并导出 GitHub 议题草案。</p>
           </div>
 
-          <label>
-            决策记录
-            <textarea id="decision" name="decision" rows="3"></textarea>
-          </label>
+          <form id="editor" class="editor hidden">
+            <div class="editor-header">
+              <div>
+                <p class="eyebrow">Decision document</p>
+                <h2 id="selected-title">项目机会</h2>
+              </div>
+              <span id="updated-at" class="status-pill">未保存</span>
+            </div>
 
-          <div class="actions">
-            <button id="save-opportunity" type="submit">保存</button>
-            <button id="export-issue" type="button">导出议题</button>
-            <button id="delete-opportunity" class="danger" type="button">删除</button>
+            <div class="field-grid">
+              <label>
+                名称
+                <input id="name" name="name" required maxlength="80" />
+              </label>
+              <label>
+                目标用户
+                <input id="targetUser" name="targetUser" maxlength="100" />
+              </label>
+            </div>
+
+            <label>
+              问题
+              <textarea id="problem" name="problem" rows="4"></textarea>
+            </label>
+            <label>
+              MVP 方案
+              <textarea id="mvp" name="mvp" rows="4"></textarea>
+            </label>
+
+            <section class="metric-section" aria-label="评分指标">
+              <div class="section-title">
+                <h3>评分指标</h3>
+                <span>0 到 5 分</span>
+              </div>
+              <div class="metric-grid" id="metric-grid"></div>
+            </section>
+
+            <section class="evidence-box">
+              <div class="section-title">
+                <h3>证据</h3>
+                <button id="add-evidence" class="button secondary compact" type="button">添加证据</button>
+              </div>
+              <div id="evidence-list"></div>
+            </section>
+
+            <label>
+              决策记录
+              <textarea id="decision" name="decision" rows="4"></textarea>
+            </label>
+
+            <div class="actions">
+              <button id="save-opportunity" class="button primary" type="submit">保存决策</button>
+              <button id="export-issue" class="button secondary" type="button">导出议题</button>
+              <button id="delete-opportunity" class="button danger" type="button">删除</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="insight-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Signal</p>
+              <h2>决策信号</h2>
+            </div>
           </div>
-        </form>
-      </aside>
+          <div class="score-orbit">
+            <span id="side-score">0</span>
+            <small id="side-status">等待选择</small>
+          </div>
+          <div class="insight-list">
+            <div>
+              <span>风险水平</span>
+              <strong id="risk-level">未知</strong>
+            </div>
+            <div>
+              <span>建议动作</span>
+              <strong id="next-action">先选择机会</strong>
+            </div>
+            <div>
+              <span>证据密度</span>
+              <strong id="evidence-density">0 条</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
     </main>
 
     <dialog id="export-dialog">
       <div class="dialog-header">
-        <h2>GitHub 议题草案</h2>
-        <button id="close-dialog" type="button" aria-label="关闭">x</button>
+        <div>
+          <p class="eyebrow">Export</p>
+          <h2>GitHub 议题草案</h2>
+        </div>
+        <button id="close-dialog" class="icon-button" type="button" aria-label="关闭">x</button>
       </div>
       <textarea id="issue-output" rows="18" readonly></textarea>
-      <button id="copy-issue" type="button">复制到剪贴板</button>
+      <button id="copy-issue" class="button primary" type="button">复制到剪贴板</button>
     </dialog>
 
     <script type="module" src="./src/app.js"></script>

@@ -8,3 +8,4 @@
 - 添加 GitHub 议题 Markdown 导出。
 - 添加 Node 测试覆盖和 GitHub Actions 持续集成。
 - 添加项目文档、ADR、路线图、里程碑计划和评审记录。
+- 使用 `linear.app` 设计模板重做前端为深色产品工作台。
