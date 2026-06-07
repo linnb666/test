@@ -1,26 +1,26 @@
-# ADR 0001 - Static Local-First MVP
+# ADR 0001 - 静态本地优先 MVP
 
-## Status
+## 状态
 
-Accepted
+已接受
 
-## Context
+## 背景
 
-The lab needs a useful product that can be implemented, tested, and deployed quickly by a single developer. The product should not require private API keys or paid infrastructure for the first release.
+实验室需要一个有用的产品，能够由单个开发者快速实现、测试和部署。第一版不应依赖私有 API 密钥或付费基础设施。
 
-## Decision
+## 决策
 
-Build SoloSignal as a static local-first web app using HTML, CSS, browser JavaScript modules, localStorage, and Node's built-in test runner.
+使用 HTML、CSS、浏览器 JavaScript 模块、localStorage 和 Node 内置测试运行器，把 SoloSignal 构建为静态本地优先 Web 应用。
 
-## Consequences
+## 影响
 
-Positive:
-- Fast to run and deploy.
-- Low maintenance burden.
-- Tests do not require network access.
-- Users can try it without signup.
+正面影响：
+- 运行和部署速度快。
+- 维护负担低。
+- 测试不需要网络访问。
+- 用户无需注册即可试用。
 
-Negative:
-- No multi-device sync.
-- No built-in GitHub issue publishing yet.
-- Browser storage is not a durable database.
+负面影响：
+- 没有多设备同步。
+- 暂无内置 GitHub 议题发布。
+- 浏览器存储不是长期可靠数据库。

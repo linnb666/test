@@ -1,28 +1,28 @@
-# Roadmap
+# 路线图
 
-## Iteration 1 - Evidence board MVP
+## 第 1 轮 - 证据看板 MVP
 
-Status: Done
+状态：已完成
 
-- Create candidate opportunity cards.
-- Score opportunities with explicit demand, feasibility, evidence, and risk signals.
-- Store data in the browser with localStorage.
-- Export GitHub-ready issue Markdown.
-- Add automated tests for the scoring and export logic.
+- 创建候选项目机会卡片。
+- 使用需求、可行性、证据和风险信号为机会评分。
+- 使用浏览器 localStorage 保存数据。
+- 导出 GitHub 议题 Markdown 草案。
+- 为评分和导出逻辑添加自动化测试。
 
-## Iteration 2 - Validation workflow
+## 第 2 轮 - 验证工作流增强
 
-Status: Planned
+状态：计划中
 
-- Add interview script templates.
-- Add evidence type filters for survey, forum, sales call, competitor, and usage data.
-- Add decision history snapshots.
-- Add import/export JSON for portability.
+- 添加用户访谈脚本模板。
+- 为问卷、论坛、销售访谈、竞品和使用数据添加证据类型筛选。
+- 添加决策历史快照。
+- 添加 JSON 导入导出，提升数据可迁移性。
 
-## Iteration 3 - Collaboration and publishing
+## 第 3 轮 - 协作与发布
 
-Status: Planned
+状态：计划中
 
-- Generate milestone plans from selected opportunities.
-- Add GitHub issue sync through a user-provided token or GitHub app flow.
-- Add hosted demo deployment.
+- 从已选机会生成里程碑计划。
+- 通过用户提供的令牌或 GitHub App 流程同步 GitHub 议题。
+- 添加在线演示部署。

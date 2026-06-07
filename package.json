@@ -1,17 +1,17 @@
 {
   "name": "solosignal",
   "version": "0.1.0",
-  "description": "A local-first opportunity validation board for solo developers.",
+  "description": "面向独立开发者的本地优先项目机会验证看板。",
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "keywords": [
-    "startup",
-    "validation",
-    "local-first",
-    "solo-developer"
+    "创业",
+    "验证",
+    "本地优先",
+    "独立开发者"
   ],
   "license": "MIT"
 }

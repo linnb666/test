@@ -1,23 +1,23 @@
-# Pull Request Log
+# 拉取请求记录
 
 ## PR-001 - SoloSignal MVP
 
-Status: Ready to push
+状态：已准备推送
 
-Scope:
-- Static web app.
-- Opportunity scoring.
-- Evidence capture.
-- Issue export.
-- Tests and CI.
-- Project governance docs.
+范围：
+- 静态 Web 应用。
+- 项目机会评分。
+- 证据捕获。
+- 议题导出。
+- 测试和 CI。
+- 项目治理文档。
 
-Review summary:
-- Accepted for iteration 1.
-- Known gaps are documented in `docs/project/REVIEW.md`.
+评审摘要：
+- 第 1 轮已验收。
+- 已知缺口记录在 `docs/project/REVIEW.md`。
 
-Merge criteria:
-- [x] Automated tests pass.
-- [x] README and changelog updated.
-- [x] ADR and decision log updated.
-- [x] QA plan exists.
+合并标准：
+- [x] 自动化测试通过。
+- [x] README 和更新日志已更新。
+- [x] ADR 和决策日志已更新。
+- [x] QA 计划已存在。

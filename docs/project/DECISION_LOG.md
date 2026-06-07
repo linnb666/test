@@ -1,37 +1,37 @@
-# Decision Log
+# 决策日志
 
-## 2026-06-07 - Use role workbench instead of background subagents
+## 2026-06-07 - 使用角色工作台而不是后台子代理
 
-Decision:
-Maintain CEO, Research, Product, Architect, Developer, QA, and Reviewer outputs in project documents during iteration 1.
+决策：
+第 1 轮迭代中，在项目文档中维护 CEO、Research、Product、Architect、Developer、QA 和 Reviewer 的输出。
 
-Reason:
-The current tool surface exposed background thread creation but not a matching read-thread tool in this turn. Creating unreadable subagents would reduce traceability.
+理由：
+当前工具界面暴露了后台线程创建能力，但本轮没有匹配的读取后台线程工具。创建无法读取的子代理会降低可追踪性。
 
-## 2026-06-07 - Select SoloSignal
+## 2026-06-07 - 选择 SoloSignal
 
-Decision:
-Build a local-first opportunity validation board.
+决策：
+构建一个本地优先的项目机会验证看板。
 
-Reason:
-This option best satisfies the lab principles: real user scenario, low implementation cost, testability, deployability, and direct value for future project selection.
+理由：
+这个方案最符合实验室原则：真实用户场景、实现成本低、可测试、可部署，并且能直接提升未来项目选择质量。
 
-Alternatives considered:
-- Prompt/snippet vault: feasible, but differentiation risk is higher.
-- Release-note generator: useful, but needs deeper repository integration for a compelling MVP.
+考虑过的替代方案：
+- 提示词/片段库：可行，但差异化风险更高。
+- 发布说明生成器：有用，但要形成有吸引力的 MVP，需要更深入的仓库集成。
 
-## 2026-06-07 - Avoid framework dependencies
+## 2026-06-07 - 避免框架依赖
 
-Decision:
-Use browser JavaScript modules, CSS, and Node's built-in test runner.
+决策：
+使用浏览器 JavaScript 模块、CSS 和 Node 内置测试运行器。
 
-Reason:
-The first release should be runnable without package installation, network access, or build tooling. This improves reproducibility and makes static deployment straightforward.
+理由：
+第一版应当无需包安装、网络访问或构建工具即可运行。这能提升可复现性，并让静态部署更直接。
 
-## 2026-06-07 - Export issue Markdown before direct GitHub sync
+## 2026-06-07 - 先导出议题 Markdown，再做直接 GitHub 同步
 
-Decision:
-Ship manual issue export in M1 and plan direct GitHub sync for M3.
+决策：
+M1 发布手动议题导出，M3 再计划直接 GitHub 同步。
 
-Reason:
-Manual export is enough to complete the evidence-to-issue loop while avoiding auth complexity in the first release.
+理由：
+手动导出足以完成从证据到议题的闭环，同时避免第一版引入认证复杂度。

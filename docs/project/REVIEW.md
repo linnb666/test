@@ -1,14 +1,14 @@
-# Review Notes
+# 评审记录
 
-## Reviewer Agent Findings
+## Reviewer Agent 发现
 
-Date: 2026-06-07
+日期：2026-06-07
 
-Findings:
-- P1: Direct GitHub issue creation is not included in MVP. Mitigation: issue export provides a traceable bridge; direct sync is planned for M3.
-- P2: localStorage is not durable enough for long-term records. Mitigation: M2 should add JSON export/import.
-- P2: Scoring weights are plausible but not validated against real user outcomes. Mitigation: use the app to score at least five real opportunities before changing weights.
+发现：
+- P1：MVP 不包含直接创建 GitHub 议题的能力。缓解措施：议题导出提供可追踪的过渡方案，直接同步计划放在 M3。
+- P2：localStorage 不足以作为长期记录的可靠存储。缓解措施：M2 应添加 JSON 导入导出。
+- P2：评分权重合理但尚未通过真实用户结果验证。缓解措施：在调整权重前，先用应用评分至少五个真实项目机会。
 
-## CEO Agent Acceptance
+## CEO Agent 验收
 
-Iteration 1 is accepted because it delivers a working evidence loop, includes automated tests, and creates the required project governance documents.
+第 1 轮已通过验收，因为它交付了可工作的证据循环，包含自动化测试，并创建了所需的项目治理文档。

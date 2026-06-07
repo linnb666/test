@@ -1,16 +1,16 @@
-# Release Notes
+# 发布说明
 
 ## 0.1.0
 
-SoloSignal is ready as a static MVP.
+SoloSignal 已经可以作为静态 MVP 使用。
 
-Highlights:
-- Compare product opportunities with a transparent score.
-- Capture external evidence.
-- Record a decision note.
-- Export GitHub issue Markdown for the next build slice.
-- Run automated tests with Node's built-in test runner.
+亮点：
+- 使用透明评分比较产品机会。
+- 捕获外部证据。
+- 记录决策说明。
+- 为下一轮构建竖切片导出 GitHub 议题 Markdown。
+- 使用 Node 内置测试运行器执行自动化测试。
 
-Known limitations:
-- Data is stored only in the current browser.
-- GitHub issue publishing is manual in this release.
+已知限制：
+- 数据只保存在当前浏览器中。
+- 本版本需要手动发布 GitHub 议题。

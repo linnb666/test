@@ -1,20 +1,20 @@
-# Knowledge Base
+# 知识库
 
-## Retrospective - Iteration 1
+## 第 1 轮复盘
 
-Correct decisions:
-- Static local-first delivery kept scope small and deployment simple.
-- Building the evidence board first improved the lab's own future decision quality.
-- Keeping scoring logic separate from the DOM made tests straightforward.
+正确决策：
+- 静态本地优先交付让范围保持很小，并简化了部署。
+- 先构建证据看板，提升了实验室后续决策质量。
+- 将评分逻辑与 DOM 分离，让测试更直接。
 
-Incorrect or weak decisions:
-- The first MVP cannot publish issues directly to GitHub.
-- Evidence entries are too simple; credibility, relevance, and recency are hidden in the UI for now.
+错误或薄弱决策：
+- 第一个 MVP 不能直接发布 GitHub 议题。
+- 证据条目仍然过于简单；可信度、相关性和新近度目前没有在界面中显式编辑。
 
-Process inefficiencies:
-- GitHub workflow artifacts had to be represented in Markdown before remote issue access was confirmed.
+流程低效点：
+- 在确认远端议题权限前，GitHub 工作流资产只能先用 Markdown 表示。
 
-Optimizations for next iteration:
-- Add JSON import/export before more complex sync.
-- Add visible score breakdowns so users understand recommendations.
-- Use generated issue drafts as the source for real GitHub issues once repository authentication is available.
+后续优化：
+- 在更复杂的同步之前，先添加 JSON 导入导出。
+- 添加可见的评分拆解，让用户理解建议来源。
+- 仓库认证可用后，把生成的议题草案作为真实 GitHub 议题的来源。

@@ -1,12 +1,12 @@
 export const METRICS = [
-  { key: "pain", label: "Pain", weight: 2 },
-  { key: "urgency", label: "Urgency", weight: 1.3 },
-  { key: "willingnessToPay", label: "Willingness to pay", weight: 1.4 },
-  { key: "reach", label: "Reach", weight: 1.1 },
-  { key: "feasibility", label: "Feasibility", weight: 1.2 },
-  { key: "differentiation", label: "Differentiation", weight: 1 },
-  { key: "maintenanceRisk", label: "Maintenance risk", weight: -1.2 },
-  { key: "acquisitionRisk", label: "Acquisition risk", weight: -1 }
+  { key: "pain", label: "痛点强度", weight: 2 },
+  { key: "urgency", label: "紧急程度", weight: 1.3 },
+  { key: "willingnessToPay", label: "付费意愿", weight: 1.4 },
+  { key: "reach", label: "触达规模", weight: 1.1 },
+  { key: "feasibility", label: "实现可行性", weight: 1.2 },
+  { key: "differentiation", label: "差异化", weight: 1 },
+  { key: "maintenanceRisk", label: "维护风险", weight: -1.2 },
+  { key: "acquisitionRisk", label: "获客风险", weight: -1 }
 ];
 
 export const DEFAULT_METRICS = Object.freeze({
@@ -29,8 +29,8 @@ export function clampScore(value) {
 export function createOpportunity(overrides = {}) {
   return {
     id: crypto.randomUUID(),
-    name: "New opportunity",
-    targetUser: "Solo developer",
+    name: "新项目机会",
+    targetUser: "独立开发者",
     problem: "",
     mvp: "",
     decision: "",
@@ -63,8 +63,7 @@ export function calculateOpportunityScore(opportunity) {
     return sum + clampScore(metrics[metric.key]) * metric.weight;
   }, 0);
 
-  // Evidence is intentionally weighted separately so an exciting idea cannot outrank
-  // a validated one without at least some external proof.
+  // 证据会单独加权，避免“听起来很激动人心”的想法在没有外部证明时超过已验证机会。
   const raw = weightedMetrics + evidenceStrength * 1.8;
   const minRaw = METRICS.filter((metric) => metric.weight < 0).reduce((sum, metric) => sum + metric.weight * 5, 0);
   const maxRaw = METRICS.filter((metric) => metric.weight > 0).reduce((sum, metric) => sum + metric.weight * 5, 0) + 9;
@@ -74,57 +73,57 @@ export function calculateOpportunityScore(opportunity) {
 }
 
 export function classifyOpportunity(score) {
-  if (score >= 78) return "Build next";
-  if (score >= 62) return "Validate more";
-  if (score >= 45) return "Park";
-  return "Reject";
+  if (score >= 78) return "优先开发";
+  if (score >= 62) return "继续验证";
+  if (score >= 45) return "暂缓";
+  return "放弃";
 }
 
 export function createIssueMarkdown(opportunity) {
   const score = calculateOpportunityScore(opportunity);
   const status = classifyOpportunity(score);
   const evidence = opportunity.evidence?.length
-    ? opportunity.evidence.map((item) => `- ${item.summary || "Evidence"} (${item.source || "source missing"})`).join("\n")
-    : "- No evidence captured yet";
+    ? opportunity.evidence.map((item) => `- ${item.summary || "证据"}（${item.source || "缺少来源"}）`).join("\n")
+    : "- 暂无证据";
 
-  return `## What to build
-Build an MVP for **${opportunity.name}**.
+  return `## 要构建什么
+为 **${opportunity.name}** 构建 MVP。
 
-Target user: ${opportunity.targetUser || "Unknown"}
+目标用户：${opportunity.targetUser || "未知"}
 
-Problem:
-${opportunity.problem || "TBD"}
+问题：
+${opportunity.problem || "待补充"}
 
 MVP:
-${opportunity.mvp || "TBD"}
+${opportunity.mvp || "待补充"}
 
-## Evidence
+## 证据
 ${evidence}
 
-## Decision signal
-- Score: ${score}/100
-- Recommendation: ${status}
-- Decision note: ${opportunity.decision || "TBD"}
+## 决策信号
+- 评分：${score}/100
+- 建议：${status}
+- 决策记录：${opportunity.decision || "待补充"}
 
-## Acceptance criteria
-- [ ] User can complete the core workflow without external services
-- [ ] Evidence and decisions are documented before implementation
-- [ ] Automated tests cover the scoring logic and export path
-- [ ] README explains local run and deployment
+## 验收标准
+- [ ] 用户无需外部服务即可完成核心流程
+- [ ] 实现前已经记录证据和决策
+- [ ] 自动化测试覆盖评分逻辑和导出路径
+- [ ] README 说明本地运行和部署方式
 
-## Blocked by
-None - can start immediately`;
+## 阻塞项
+无，可以立即开始`;
 }
 
 export function seedOpportunities() {
   return [
     createOpportunity({
       id: "solo-signal-mvp",
-      name: "SoloSignal evidence board",
-      targetUser: "Solo developers choosing an MVP idea",
-      problem: "Solo builders often jump from idea to code without a durable evidence trail, making it hard to reject weak ideas or explain why a project deserves effort.",
-      mvp: "A local-first board that scores opportunities, stores evidence, and exports issue-ready MVP slices.",
-      decision: "Selected for iteration 1 because it is useful to this lab, static-deployable, and testable without paid infrastructure.",
+      name: "SoloSignal 证据看板",
+      targetUser: "正在选择 MVP 想法的独立开发者",
+      problem: "独立开发者常常从想法直接跳到写代码，缺少持久的证据链，因此很难放弃弱想法，也很难解释为什么某个项目值得投入。",
+    mvp: "一个本地优先的看板，用于为机会评分、保存证据，并导出可用于议题的 MVP 竖切片。",
+      decision: "选择它作为第 1 轮迭代，是因为它对本实验室本身有用、可以静态部署，并且不依赖付费基础设施也能测试。",
       metrics: {
         pain: 4,
         urgency: 3,
@@ -137,15 +136,15 @@ export function seedOpportunities() {
       },
       evidence: [
         {
-          summary: "Startup postmortems repeatedly cite market need and demand validation as failure drivers.",
-          source: "CB Insights startup failure research",
+          summary: "创业失败复盘反复指出，市场需求不足和需求验证薄弱是失败驱动因素。",
+          source: "CB Insights 创业失败研究",
           credibility: 4,
           relevance: 5,
           recency: 4
         },
         {
-          summary: "Developers use AI heavily, but trust in output accuracy remains low, creating demand for explicit verification workflows.",
-          source: "Stack Overflow Developer Survey 2025",
+          summary: "开发者大量使用 AI，但对输出准确性的信任仍然偏低，因此需要明确的验证流程。",
+          source: "Stack Overflow 2025 开发者调查",
           credibility: 5,
           relevance: 4,
           recency: 5
@@ -154,11 +153,11 @@ export function seedOpportunities() {
     }),
     createOpportunity({
       id: "snippet-vault",
-      name: "Local snippet vault for AI prompts",
-      targetUser: "AI-assisted developers",
-      problem: "Useful prompts, fixtures, and review checklists get lost across chats and repos.",
-      mvp: "A searchable browser-only vault with tags and import/export.",
-      decision: "Promising but less directly tied to project selection risk than SoloSignal.",
+      name: "AI 提示词本地片段库",
+      targetUser: "使用 AI 辅助开发的开发者",
+      problem: "有用的提示词、测试夹具和评审清单分散在聊天和仓库中，容易丢失。",
+      mvp: "一个仅在浏览器中运行的可搜索片段库，支持标签和导入导出。",
+      decision: "有潜力，但与项目选择风险的关联不如 SoloSignal 直接。",
       metrics: {
         pain: 3,
         urgency: 2,
@@ -171,7 +170,7 @@ export function seedOpportunities() {
       },
       evidence: [
         {
-          summary: "AI-assisted workflows are widespread among developers.",
+          summary: "AI 辅助工作流已经在开发者中广泛普及。",
           source: "GitHub Octoverse 2025",
           credibility: 5,
           relevance: 3,

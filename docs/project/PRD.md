@@ -1,54 +1,54 @@
-# Product Requirements Document
+# 产品需求文档
 
-## Product
+## 产品
 
 SoloSignal
 
-## Target User
+## 目标用户
 
-Solo developers and small indie builders who need to decide which software idea deserves the next build cycle.
+需要判断哪个软件想法值得进入下一轮开发的独立开发者和小型独立产品构建者。
 
-## Problem
+## 问题
 
-Solo builders often move directly from inspiration to implementation. Without a consistent evidence trail, they struggle to compare ideas, reject weak opportunities, or explain why a project is worth continued effort.
+独立开发者常常从灵感直接进入实现。缺少一致的证据链时，他们很难比较想法、淘汰弱机会，也很难解释为什么某个项目值得继续投入。
 
-## MVP Scope
+## MVP 范围
 
-In scope:
-- Opportunity cards.
-- Editable problem, target user, MVP, and decision fields.
-- Transparent score based on demand, feasibility, differentiation, evidence, and risk.
-- localStorage persistence.
-- GitHub issue Markdown export.
-- Automated tests for scoring and export logic.
+范围内：
+- 项目机会卡片。
+- 可编辑的问题、目标用户、MVP 和决策字段。
+- 基于需求、可行性、差异化、证据和风险的透明评分。
+- localStorage 持久化。
+- GitHub 议题 Markdown 导出。
+- 评分和导出逻辑自动化测试。
 
-Out of scope:
-- Accounts.
-- Backend storage.
-- Direct GitHub API sync.
-- AI-generated recommendations.
-- Team collaboration.
+范围外：
+- 账号。
+- 后端存储。
+- 直接 GitHub API 同步。
+- AI 自动生成建议。
+- 团队协作。
 
-## User Flow
+## 用户流程
 
-1. User opens SoloSignal.
-2. User reviews seeded opportunities or creates a new one.
-3. User records problem, target user, MVP idea, evidence, and decision note.
-4. User adjusts metrics.
-5. User reads score and recommendation.
-6. User exports a GitHub issue draft for the next vertical slice.
+1. 用户打开 SoloSignal。
+2. 用户查看种子机会或创建新机会。
+3. 用户记录问题、目标用户、MVP 想法、证据和决策说明。
+4. 用户调整指标。
+5. 用户阅读评分和建议。
+6. 用户导出 GitHub 议题草案，用于下一轮竖切片。
 
-## Success Metrics
+## 成功指标
 
-- A user can score an idea in less than 5 minutes.
-- A user can export an issue draft without external services.
-- Automated tests pass in CI.
-- The first iteration can be deployed as a static site.
+- 用户可以在 5 分钟内为一个想法评分。
+- 用户不依赖外部服务即可导出议题草案。
+- 自动化测试在 CI 中通过。
+- 第一轮迭代可以作为静态站点部署。
 
-## Acceptance Criteria
+## 验收标准
 
-- [x] App opens in a browser from a static server.
-- [x] Opportunity edits persist locally.
-- [x] Score and recommendation update from metrics and evidence.
-- [x] Issue export includes score, evidence, and acceptance criteria.
-- [x] README explains run, test, and deploy steps.
+- [x] 应用可以从静态服务器在浏览器中打开。
+- [x] 项目机会编辑会保存在本地。
+- [x] 评分和建议会根据指标和证据更新。
+- [x] 议题导出包含评分、证据和验收标准。
+- [x] README 说明运行、测试和部署步骤。

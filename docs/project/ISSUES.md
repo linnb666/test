@@ -1,56 +1,56 @@
-# Issue Backlog
+# 议题待办
 
-These issues are written as vertical slices so each one is independently demoable.
+这些议题按竖切片方式编写，确保每个任务都可以独立演示和验证。
 
-## 1. Evidence board MVP
+## 1. 证据看板 MVP
 
-Type: AFK
-Blocked by: None
+类型：AFK
+阻塞项：无
 
-What to build:
-Create a browser-based board where a solo developer can view opportunity cards, select one, edit the problem/MVP/decision fields, adjust metrics, and see an updated recommendation.
+要构建什么：
+创建一个基于浏览器的看板，让独立开发者可以查看项目机会卡片、选择一个机会、编辑问题/MVP/决策字段、调整评分指标，并看到更新后的建议。
 
-Acceptance criteria:
-- [x] User can edit an opportunity.
-- [x] User sees score and recommendation.
-- [x] Data persists locally after refresh.
-- [x] Core scoring logic is tested.
+验收标准：
+- [x] 用户可以编辑项目机会。
+- [x] 用户可以看到评分和建议。
+- [x] 数据刷新后仍保存在本地。
+- [x] 核心评分逻辑有测试覆盖。
 
-## 2. GitHub issue export
+## 2. GitHub 议题导出
 
-Type: AFK
-Blocked by: Issue 1
+类型：AFK
+阻塞项：议题 1
 
-What to build:
-Allow the user to export a selected opportunity as a Markdown issue draft containing evidence, score, decision, and acceptance criteria.
+要构建什么：
+允许用户把选中的项目机会导出为 Markdown 议题草案，其中包含证据、评分、决策和验收标准。
 
-Acceptance criteria:
-- [x] Export includes opportunity name, user, problem, MVP, evidence, and score.
-- [x] Export text can be copied.
-- [x] Export logic is covered by tests.
+验收标准：
+- [x] 导出内容包含机会名称、用户、问题、MVP、证据和评分。
+- [x] 导出文本可以复制。
+- [x] 导出逻辑有测试覆盖。
 
-## 3. Evidence calibration
+## 3. 证据校准
 
-Type: AFK
-Blocked by: Issue 1
+类型：AFK
+阻塞项：议题 1
 
-What to build:
-Add richer evidence types and calibrate the score model with user feedback.
+要构建什么：
+添加更丰富的证据类型，并根据用户反馈校准评分模型。
 
-Acceptance criteria:
-- [ ] Evidence can be categorized.
-- [ ] Score explanation shows how each category contributes.
-- [ ] At least five real opportunities are scored and reviewed.
+验收标准：
+- [ ] 证据可以分类。
+- [ ] 评分解释展示每个类别的贡献。
+- [ ] 至少评分并评审五个真实项目机会。
 
-## 4. GitHub sync
+## 4. GitHub 同步
 
-Type: HITL
-Blocked by: Issue 2
+类型：HITL
+阻塞项：议题 2
 
-What to build:
-Publish exported issue drafts directly to GitHub after the user provides an authentication path.
+要构建什么：
+在用户提供认证方式后，把导出的议题草案直接发布到 GitHub。
 
-Acceptance criteria:
-- [ ] User can configure a repository.
-- [ ] App can create a GitHub issue.
-- [ ] Failure states are visible and recoverable.
+验收标准：
+- [ ] 用户可以配置仓库。
+- [ ] 应用可以创建 GitHub 议题。
+- [ ] 失败状态可见且可恢复。

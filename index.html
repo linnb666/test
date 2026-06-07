@@ -1,53 +1,53 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SoloSignal</title>
+    <title>SoloSignal 项目机会验证看板</title>
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
     <header class="topbar">
       <div>
-        <p class="eyebrow">Evidence-first project lab</p>
+        <p class="eyebrow">证据优先的项目实验室</p>
         <h1>SoloSignal</h1>
       </div>
-      <button id="reset-demo" type="button">Reset demo data</button>
+      <button id="reset-demo" type="button">重置演示数据</button>
     </header>
 
     <main class="layout">
       <section class="workspace">
         <div class="section-heading">
           <div>
-            <h2>Opportunity Board</h2>
-            <p>Score ideas by demand evidence, feasibility, differentiation, and execution risk.</p>
+            <h2>机会看板</h2>
+            <p>根据需求证据、可行性、差异化和执行风险为项目想法评分。</p>
           </div>
-          <button id="add-opportunity" type="button">Add opportunity</button>
+          <button id="add-opportunity" type="button">新增机会</button>
         </div>
         <div id="opportunity-list" class="opportunity-list" aria-live="polite"></div>
       </section>
 
-      <aside class="inspector" aria-label="Opportunity inspector">
+      <aside class="inspector" aria-label="机会详情面板">
         <div id="inspector-empty" class="empty-state">
-          <h2>Select an opportunity</h2>
-          <p>Pick a card to edit metrics, capture evidence, and export a GitHub-ready issue draft.</p>
+          <h2>请选择一个机会</h2>
+          <p>选择卡片后，可以编辑评分、记录证据，并导出可直接用于 GitHub 的议题草案。</p>
         </div>
 
         <form id="editor" class="editor hidden">
           <label>
-            Name
+            名称
             <input id="name" name="name" required maxlength="80" />
           </label>
           <label>
-            Target user
+            目标用户
             <input id="targetUser" name="targetUser" maxlength="100" />
           </label>
           <label>
-            Problem
+            问题
             <textarea id="problem" name="problem" rows="3"></textarea>
           </label>
           <label>
-            Proposed MVP
+            MVP 方案
             <textarea id="mvp" name="mvp" rows="3"></textarea>
           </label>
 
@@ -55,21 +55,21 @@
 
           <div class="evidence-box">
             <div class="section-heading compact">
-              <h3>Evidence</h3>
-              <button id="add-evidence" type="button">Add evidence</button>
+              <h3>证据</h3>
+              <button id="add-evidence" type="button">添加证据</button>
             </div>
             <div id="evidence-list"></div>
           </div>
 
           <label>
-            Decision note
+            决策记录
             <textarea id="decision" name="decision" rows="3"></textarea>
           </label>
 
           <div class="actions">
-            <button id="save-opportunity" type="submit">Save</button>
-            <button id="export-issue" type="button">Export issue</button>
-            <button id="delete-opportunity" class="danger" type="button">Delete</button>
+            <button id="save-opportunity" type="submit">保存</button>
+            <button id="export-issue" type="button">导出议题</button>
+            <button id="delete-opportunity" class="danger" type="button">删除</button>
           </div>
         </form>
       </aside>
@@ -77,11 +77,11 @@
 
     <dialog id="export-dialog">
       <div class="dialog-header">
-        <h2>GitHub Issue Draft</h2>
-        <button id="close-dialog" type="button" aria-label="Close">x</button>
+        <h2>GitHub 议题草案</h2>
+        <button id="close-dialog" type="button" aria-label="关闭">x</button>
       </div>
       <textarea id="issue-output" rows="18" readonly></textarea>
-      <button id="copy-issue" type="button">Copy to clipboard</button>
+      <button id="copy-issue" type="button">复制到剪贴板</button>
     </dialog>
 
     <script type="module" src="./src/app.js"></script>

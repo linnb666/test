@@ -49,7 +49,7 @@ function renderList() {
       <span class="score">${score}</span>
       <span>
         <strong>${escapeHtml(opportunity.name)}</strong>
-        <small>${escapeHtml(classifyOpportunity(score))} - ${escapeHtml(opportunity.targetUser || "Unknown user")}</small>
+        <small>${escapeHtml(classifyOpportunity(score))} - ${escapeHtml(opportunity.targetUser || "未知用户")}</small>
       </span>
     `;
     button.addEventListener("click", () => {
@@ -99,7 +99,7 @@ function renderEvidence(opportunity) {
   if (!opportunity.evidence.length) {
     const empty = document.createElement("p");
     empty.className = "muted";
-    empty.textContent = "No evidence yet.";
+    empty.textContent = "还没有证据。";
     elements.evidenceList.append(empty);
     return;
   }
@@ -108,9 +108,9 @@ function renderEvidence(opportunity) {
     const row = document.createElement("div");
     row.className = "evidence-row";
     row.innerHTML = `
-      <input aria-label="Evidence summary" value="${escapeAttribute(item.summary ?? "")}" />
-      <input aria-label="Evidence source" value="${escapeAttribute(item.source ?? "")}" />
-      <button type="button" aria-label="Remove evidence">Remove</button>
+      <input aria-label="证据摘要" value="${escapeAttribute(item.summary ?? "")}" />
+      <input aria-label="证据来源" value="${escapeAttribute(item.source ?? "")}" />
+      <button type="button" aria-label="移除证据">移除</button>
     `;
     const [summaryInput, sourceInput] = row.querySelectorAll("input");
     summaryInput.addEventListener("input", () => updateEvidence(opportunity, index, "summary", summaryInput.value));
@@ -146,7 +146,7 @@ function saveForm(event) {
 
 function addOpportunity() {
   const opportunity = createOpportunity({
-    name: `Opportunity ${state.opportunities.length + 1}`
+    name: `项目机会 ${state.opportunities.length + 1}`
   });
   state.opportunities.push(opportunity);
   state.selectedId = opportunity.id;

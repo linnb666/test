@@ -1,39 +1,39 @@
-# Milestones
+# 里程碑
 
-## M1 - MVP Evidence Loop
+## M1 - MVP 证据循环
 
-Due: 2026-06-07
-Status: Complete
+截止日期：2026-06-07
+状态：已完成
 
-Scope:
-- Local opportunity board.
-- Evidence scoring.
-- Issue export.
-- Test coverage.
-- Documentation.
+范围：
+- 本地项目机会看板。
+- 证据评分。
+- 议题导出。
+- 测试覆盖。
+- 文档。
 
-Exit criteria:
-- App runs locally.
-- `npm test` passes.
-- README, roadmap, issues, changelog, ADR, QA plan, and review notes exist.
+退出标准：
+- 应用可以本地运行。
+- `npm test` 通过。
+- README、路线图、议题、更新日志、ADR、QA 计划和评审记录均已存在。
 
-## M2 - Better Validation
+## M2 - 更好的验证流程
 
-Due: TBD
-Status: Planned
+截止日期：待定
+状态：计划中
 
-Scope:
-- Evidence categories.
-- Score explanations.
-- JSON import/export.
-- Decision history.
+范围：
+- 证据分类。
+- 评分解释。
+- JSON 导入导出。
+- 决策历史。
 
-## M3 - GitHub Integration
+## M3 - GitHub 集成
 
-Due: TBD
-Status: Planned
+截止日期：待定
+状态：计划中
 
-Scope:
-- Optional GitHub issue publishing.
-- Milestone generation.
-- Release note generation.
+范围：
+- 可选 GitHub 议题发布。
+- 里程碑生成。
+- 发布说明生成。

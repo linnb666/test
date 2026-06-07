@@ -1,75 +1,75 @@
-# Research Brief
+# 研究简报
 
-Date: 2026-06-07
+日期：2026-06-07
 
-## Evidence
+## 证据
 
-1. CB Insights startup failure research continues to frame failed startup postmortems around preventable business risks, including insufficient demand and weak market fit signals.
-2. Stack Overflow's 2025 Developer Survey reports that 84% of respondents use or plan to use AI tools in development, while trust in AI output accuracy is materially lower than usage.
-3. GitHub Octoverse 2025 reports more than 180 million developers on GitHub and rapid growth in repository and pull request activity, meaning developer workflow tools have a large reachable audience.
-4. GitHub's 2025 tooling analysis highlights that tools reducing friction and improving reliability are winning developer attention as AI-assisted development grows.
+1. CB Insights 的创业失败研究持续把失败复盘与可预防的商业风险联系起来，其中包括需求不足和市场匹配信号薄弱。
+2. Stack Overflow 2025 开发者调查显示，84% 的受访者正在使用或计划使用 AI 开发工具，但他们对 AI 输出准确性的信任明显低于使用率。
+3. GitHub Octoverse 2025 报告显示，GitHub 上已有超过 1.8 亿开发者，仓库和拉取请求活动快速增长，说明开发者工作流工具拥有巨大的可触达用户群。
+4. GitHub 2025 工具趋势分析指出，随着 AI 辅助开发增长，能够降低摩擦并提高可靠性的工具更容易赢得开发者关注。
 
-## Candidate Options
+## 候选方案
 
-### A. SoloSignal evidence board
+### A. SoloSignal 证据看板
 
-Pros:
-- Directly attacks the "build before validation" risk.
-- Useful for the current autonomous lab process.
-- Static MVP is feasible for a single developer.
-- Easy to test and deploy.
+优点：
+- 直接解决“未验证就开工”的风险。
+- 对当前自主项目实验室流程本身有用。
+- 静态 MVP 适合独立开发者完成。
+- 易于测试和部署。
 
-Cons:
-- Crowded adjacent space around startup planning tools.
-- Initial version depends on disciplined user input.
+缺点：
+- 与创业规划工具存在相邻竞争。
+- 初始版本依赖用户自律输入。
 
-Cost:
-- Low technical cost.
-- Medium product-design cost.
+成本：
+- 技术成本低。
+- 产品设计成本中等。
 
-Risk:
-- Main risk is weak acquisition, not implementation.
+风险：
+- 主要风险是获客，而不是实现。
 
-### B. AI prompt/snippet vault
+### B. AI 提示词和片段库
 
-Pros:
-- Clear developer pain as AI usage grows.
-- Static MVP is feasible.
+优点：
+- 随着 AI 使用增长，开发者痛点清晰。
+- 静态 MVP 可行。
 
-Cons:
-- Many notes and snippet tools already exist.
-- Harder to prove willingness to pay.
+缺点：
+- 已有很多笔记和片段工具。
+- 较难证明付费意愿。
 
-Cost:
-- Low.
+成本：
+- 低。
 
-Risk:
-- Differentiation risk is high.
+风险：
+- 差异化风险高。
 
-### C. Local changelog and release-note generator
+### C. 本地更新日志和发布说明生成器
 
-Pros:
-- Clear GitHub workflow fit.
-- Can be automated later.
+优点：
+- 与 GitHub 工作流契合。
+- 后续可以自动化。
 
-Cons:
-- Requires deeper repository integration to feel valuable.
-- Less directly connected to opportunity selection.
+缺点：
+- 要形成强价值，需要更深入的仓库集成。
+- 与项目机会选择的关联不够直接。
 
-Cost:
-- Medium.
+成本：
+- 中等。
 
-Risk:
-- Quality depends on parsing commits and PR context.
+风险：
+- 质量依赖提交和 PR 上下文解析。
 
-## Decision
+## 决策
 
-Build SoloSignal first.
+优先构建 SoloSignal。
 
-Reason:
-The selected project is valuable to the lab itself, evidence-driven, feasible for one developer, testable without external services, and deployable as a static site. It gives future iterations a better way to reject weak ideas before code is written.
+理由：
+这个项目对实验室自身有价值，遵循证据驱动原则，适合单人完成，不依赖外部服务即可测试，并且可以静态部署。它能帮助后续迭代在写代码前更好地淘汰弱想法。
 
-## Sources
+## 来源
 
 - https://www.cbinsights.com/research/startup-failure-reasons-top/
 - https://survey.stackoverflow.co/2025/ai

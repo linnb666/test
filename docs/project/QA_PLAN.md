@@ -1,25 +1,25 @@
-# QA Plan
+# QA 计划
 
-## Automated Tests
+## 自动化测试
 
-- Scoring ranks strong validated opportunities above risky unsupported ideas.
-- Evidence strength increases when evidence is credible, relevant, and recent.
-- Classification thresholds map scores to decision states.
-- Issue export contains the core product signal and acceptance criteria.
+- 评分模型会让经过强验证的机会高于高风险且缺少证据的想法。
+- 当证据可信、相关且较新时，证据强度会提高。
+- 分类阈值会把分数映射为清晰的决策状态。
+- 议题导出会包含核心产品信号和验收标准。
 
-## Manual Checks
+## 手动检查
 
-- Start the static server with `npm start`.
-- Open `http://localhost:4173`.
-- Select the seeded SoloSignal opportunity.
-- Move sliders and confirm card score changes.
-- Edit text fields, save, refresh, and confirm persistence.
-- Export issue draft and confirm dialog content.
-- Reset demo data and confirm seeded state returns.
+- 使用 `npm start` 启动静态服务器。
+- 打开 `http://localhost:4173`。
+- 选择种子数据中的 SoloSignal 机会。
+- 拖动滑块，确认卡片评分变化。
+- 编辑文本字段、保存、刷新，并确认数据持久化。
+- 导出议题草案，确认弹窗内容正确。
+- 重置演示数据，确认回到种子状态。
 
-## Edge Cases
+## 边界情况
 
-- Empty evidence list.
-- Missing metric values.
-- One remaining opportunity cannot be deleted.
-- Browser localStorage contains invalid JSON.
+- 空证据列表。
+- 缺少指标值。
+- 只剩一个机会时不能删除。
+- 浏览器 localStorage 中存在无效 JSON。

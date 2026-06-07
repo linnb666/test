@@ -1,21 +1,21 @@
-name: Feature slice
-description: Track a vertical product slice.
-title: "[Slice]: "
+name: 功能竖切片
+description: 跟踪一个端到端的产品竖切片。
+title: "[竖切片]: "
 labels:
-  - enhancement
+  - 功能增强
 body:
   - type: textarea
     id: what
     attributes:
-      label: What to build
-      description: Describe the end-to-end user behavior.
+      label: 要构建什么
+      description: 描述端到端的用户行为。
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
-      label: Acceptance criteria
-      description: List verifiable outcomes.
+      label: 验收标准
+      description: 列出可验证的结果。
       value: |
         - [ ] 
     validations:
@@ -23,5 +23,5 @@ body:
   - type: input
     id: blocked_by
     attributes:
-      label: Blocked by
-      description: Issue or decision that must happen first.
+      label: 阻塞项
+      description: 必须先完成的议题或决策。

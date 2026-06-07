@@ -1,16 +1,16 @@
-## Summary
+## 摘要
 
 - 
 
-## Test Plan
+## 测试计划
 
 - [ ] `npm test`
 
-## Decision Records
+## 决策记录
 
-- [ ] README/Roadmap/Changelog updated when needed
-- [ ] ADR or decision log updated for important choices
+- [ ] 必要时已更新 README、路线图和更新日志
+- [ ] 重要选择已更新 ADR 或决策日志
 
-## Review Notes
+## 评审记录
 
 - 

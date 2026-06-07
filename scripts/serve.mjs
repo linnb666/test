@@ -17,10 +17,10 @@ const server = createServer(async (request, response) => {
     const requestedPath = url.pathname === "/" ? "/index.html" : url.pathname;
     const filePath = normalize(join(root, requestedPath));
 
-    // Keep the tiny dev server inside the project root.
+    // 确保这个轻量开发服务器只读取项目根目录内的文件。
     if (!filePath.startsWith(root)) {
       response.writeHead(403);
-      response.end("Forbidden");
+      response.end("禁止访问");
       return;
     }
 
@@ -29,10 +29,10 @@ const server = createServer(async (request, response) => {
     response.end(body);
   } catch {
     response.writeHead(404);
-    response.end("Not found");
+    response.end("未找到");
   }
 });
 
 server.listen(port, () => {
-  console.log(`SoloSignal is running at http://localhost:${port}`);
+  console.log(`SoloSignal 已运行：http://localhost:${port}`);
 });

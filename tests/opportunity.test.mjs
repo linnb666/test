@@ -7,14 +7,14 @@ import {
   createIssueMarkdown
 } from "../src/opportunity.js";
 
-test("evidence strength increases with credible and relevant sources", () => {
+test("可信且相关的证据会提高证据强度", () => {
   const weak = calculateEvidenceStrength([{ credibility: 1, relevance: 1, recency: 1 }]);
   const strong = calculateEvidenceStrength([{ credibility: 5, relevance: 5, recency: 5 }]);
 
   assert.ok(strong > weak);
 });
 
-test("strong validated opportunity outranks risky unsupported idea", () => {
+test("经过验证的强机会会高于高风险且缺少证据的想法", () => {
   const strong = {
     metrics: {
       pain: 5,
@@ -45,25 +45,25 @@ test("strong validated opportunity outranks risky unsupported idea", () => {
   assert.ok(calculateOpportunityScore(strong) > calculateOpportunityScore(weak));
 });
 
-test("classification maps scores to clear decision states", () => {
-  assert.equal(classifyOpportunity(80), "Build next");
-  assert.equal(classifyOpportunity(66), "Validate more");
-  assert.equal(classifyOpportunity(50), "Park");
-  assert.equal(classifyOpportunity(30), "Reject");
+test("分类函数会把分数映射成清晰的决策状态", () => {
+  assert.equal(classifyOpportunity(80), "优先开发");
+  assert.equal(classifyOpportunity(66), "继续验证");
+  assert.equal(classifyOpportunity(50), "暂缓");
+  assert.equal(classifyOpportunity(30), "放弃");
 });
 
-test("issue export includes the product signal and acceptance criteria", () => {
+test("议题导出会包含产品信号和验收标准", () => {
   const markdown = createIssueMarkdown({
-    name: "Evidence board",
-    targetUser: "Solo developer",
-    problem: "Too many untested ideas",
-    mvp: "Score evidence and export issues",
-    decision: "Build first",
+    name: "证据看板",
+    targetUser: "独立开发者",
+    problem: "未经验证的想法太多",
+    mvp: "为证据评分并导出议题",
+    decision: "先开发",
     metrics: {},
-    evidence: [{ summary: "Developers need verification", source: "Survey", credibility: 5, relevance: 4, recency: 5 }]
+    evidence: [{ summary: "开发者需要验证流程", source: "调查", credibility: 5, relevance: 4, recency: 5 }]
   });
 
-  assert.match(markdown, /Evidence board/);
-  assert.match(markdown, /Acceptance criteria/);
-  assert.match(markdown, /Score:/);
+  assert.match(markdown, /证据看板/);
+  assert.match(markdown, /验收标准/);
+  assert.match(markdown, /评分：/);
 });
